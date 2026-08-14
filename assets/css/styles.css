@@ -149,8 +149,10 @@ a { color: inherit; }
   background-size: 100% 100%;
   pointer-events: none;
 }
-.cover__inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--s7); align-items: center; }
-.cover__lead { padding: var(--s6); background: var(--glass-strong); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border-radius: var(--radius-lg); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
+.cover__inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; justify-items: center; }
+.cover__lead { position: relative; overflow: hidden; width: 100%; max-width: 820px; margin: 0 auto; padding: var(--s6); background: var(--glass-strong); backdrop-filter: blur(20px) saturate(1.15); -webkit-backdrop-filter: blur(20px) saturate(1.15); border-radius: var(--radius-lg); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
+.cover__content { position: relative; z-index: 1; }
+.cover__wheel { position: absolute; top: -28px; right: -32px; width: 260px; height: auto; opacity: 0.16; pointer-events: none; z-index: 0; }
 .kicker { display: flex; align-items: center; gap: var(--s3); margin: 0 0 var(--s4); font-size: 0.82rem; letter-spacing: 0.16em; color: var(--gold); font-weight: 500; }
 .kicker__rule { width: 30px; height: 1px; background: var(--gold); display: inline-block; }
 .cover__title { font-family: var(--serif); font-weight: 700; font-size: clamp(2.6rem, 6vw, 4.3rem); line-height: 1.06; letter-spacing: 0.01em; margin: 0 0 var(--s4); }
@@ -167,7 +169,7 @@ a { color: inherit; }
 .btn--ghost { background: rgba(255,255,255,0.35); color: var(--ink); border-color: rgba(20,99,94,0.25); }
 .btn--ghost:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
-.cover__art { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: linear-gradient(180deg, rgba(251,247,238,0.85) 0%, rgba(241,234,219,0.85) 100%); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); backdrop-filter: blur(10px) saturate(1.1); -webkit-backdrop-filter: blur(10px) saturate(1.1); }
+/* 封面全出血照片背景 */
 .cover__bg {
   position: absolute; inset: 0; z-index: 0;
   background-image: url("../img/cover.jpg");
@@ -177,12 +179,6 @@ a { color: inherit; }
 .cover__bg::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(20,74,70,0.38) 0%, rgba(243,238,228,0.10) 45%, rgba(243,238,228,0.92) 100%);
-}
-.wheel { display: block; width: 100%; height: auto; }
-.cover__stamp {
-  position: absolute; top: 14px; left: 14px; font-size: 0.72rem; letter-spacing: 0.1em; color: var(--sea);
-  background: rgba(255,255,255,0.82); border: 1px solid var(--sea); padding: 4px 10px; border-radius: 999px;
-  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
 }
 
 /* 封面路线摘要 */
@@ -439,9 +435,8 @@ a { color: inherit; }
 
 /* ============ 平板 ============ */
 @media (max-width: 920px) {
-  .cover__inner { grid-template-columns: 1fr; gap: var(--s6); }
-  .cover__art { order: -1; max-width: 440px; margin: 0 auto; }
   .cover__lead { padding: var(--s5); }
+  .cover__wheel { width: 220px; top: -22px; right: -26px; opacity: 0.14; }
   .factgrid { grid-template-columns: repeat(2, 1fr); }
   .staycard__body { grid-template-columns: 1fr; gap: var(--s4); }
   .spot { grid-template-columns: 1fr; gap: var(--s4); }
@@ -464,6 +459,8 @@ a { color: inherit; }
   .nav__link::after { display: none; }
 
   .cover { padding-top: var(--s7); }
+  .cover__lead { padding: var(--s5) var(--s4); }
+  .cover__wheel { width: 180px; top: -16px; right: -22px; opacity: 0.12; }
   .cover__meta { gap: var(--s5); }
   .sec-head { padding: var(--s4); margin-bottom: var(--s6); }
 
@@ -499,7 +496,7 @@ a { color: inherit; }
 }
 
 @supports not (backdrop-filter: blur(1px)) {
-  .glass, .routeline, .routeway, .staycard, .spot, .plan__day, .tipcol, .fact, .note--lead, .dist__group, .plantab, .cover__lead, .cover__art, .sec-head { background: rgba(255,255,255,0.9); }
+  .glass, .routeline, .routeway, .staycard, .spot, .plan__day, .tipcol, .fact, .note--lead, .dist__group, .plantab, .cover__lead, .sec-head { background: rgba(255,255,255,0.9); }
 }
 
 @media (prefers-reduced-motion: reduce) {
