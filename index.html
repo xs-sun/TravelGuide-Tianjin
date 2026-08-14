@@ -26,6 +26,7 @@
     </a>
 
     <nav class="nav" id="nav" aria-label="主导航">
+      <a href="#route" class="nav__link">全程线路</a>
       <a href="#overview" class="nav__link">概览</a>
       <a href="#stays" class="nav__link">住宿</a>
       <a href="#spots" class="nav__link">景点预约</a>
@@ -108,11 +109,87 @@
     </div>
 
     <div class="wrap">
-      <ol class="routeline" aria-label="自驾路线">
-        <li><span class="routeline__dot"></span><b>石家庄</b><i>出发 · 加满油</i></li>
-        <li><span class="routeline__bar"></span><b>津石高速</b><i>双向六车道 · 任丘服务区可休整</i></li>
-        <li><span class="routeline__dot"></span><b>天津滨海新区</b><i>全程不限行</i></li>
-      </ol>
+      <div class="routeline" role="group" aria-label="自驾路线摘要">
+        <div class="routeline__city">
+          <span class="routeline__dot" aria-hidden="true"></span>
+          <b class="routeline__name">石家庄</b>
+          <i class="routeline__meta">出发 · 加满油</i>
+        </div>
+        <div class="routeline__leg" aria-hidden="true">
+          <span class="routeline__line"></span>
+          <span class="routeline__badge">津石高速</span>
+        </div>
+        <div class="routeline__city">
+          <span class="routeline__dot" aria-hidden="true"></span>
+          <b class="routeline__name">天津滨海新区</b>
+          <i class="routeline__meta">单程约 4 小时 · 不限行</i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 00 · 来回双程 -->
+  <section class="section section--alt" id="route">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">01</span>
+        <div>
+          <h2 class="sec-title">津石高速 · 来回双程</h2>
+          <p class="sec-desc">总程约 760 km，单程 4 小时左右；双向六车道、服务区密集，<b>任丘服务区</b>是中段最合适的休整点。</p>
+        </div>
+      </div>
+
+      <div class="routeways">
+        <article class="routeway">
+          <header class="routeway__head">
+            <span class="routeway__tag routeway__tag--go">去程 · Day 1 上午</span>
+            <h3 class="routeway__title">石家庄 → 天津滨海新区</h3>
+          </header>
+          <ol class="routeway__steps">
+            <li>
+              <span class="routeway__time">07:30 出发</span>
+              <p>石家庄市区上 <b>津石高速</b>，建议出发前在市区加油站 <b>加满油</b>，途中可不补油直接抵达。检查胎压、备胎与儿童安全座椅。</p>
+            </li>
+            <li>
+              <span class="routeway__time">09:30 任丘服务区</span>
+              <p>行车约 2 小时抵 <b>任丘服务区</b>（双向均有）。休整 <b>20–30 分钟</b>：宝宝换尿布 / 喂奶 / 活动筋骨；大人吃简餐、上洗手间、添热水。服务区有母婴室与热水点。</p>
+            </li>
+            <li>
+              <span class="routeway__time">11:30 抵达</span>
+              <p>继续东行约 1.5 小时，到达 <b>塘沽极地海洋公园店</b>办入住。提前下载离线地图，津石高速出口较多，留意"塘沽 / 滨海新区"出口，别错过。</p>
+            </li>
+          </ol>
+          <footer class="routeway__foot">
+            <span>单程</span><b>约 380 km</b><i>4 小时（含休息）</i>
+          </footer>
+        </article>
+
+        <article class="routeway">
+          <header class="routeway__head">
+            <span class="routeway__tag routeway__tag--back">返程 · Day 2 下午</span>
+            <h3 class="routeway__title">天津滨海新区 → 石家庄</h3>
+          </header>
+          <ol class="routeway__steps">
+            <li>
+              <span class="routeway__time">17:15 出发</span>
+              <p>酒店出发上 <b>津石高速</b> 西行，下午晚高峰车流较多，<b>预留 30 分钟缓冲</b>。再次检查胎压与油量，途中气温下降可加件宝宝薄外套。</p>
+            </li>
+            <li>
+              <span class="routeway__time">19:00 任丘服务区</span>
+              <p>西行同样的 <b>任丘服务区</b> 可休整。宝宝晚餐可在服务区餐厅，或提前在酒店打包简餐。务必让宝宝下车走 10 分钟，避免久坐哭闹。</p>
+            </li>
+            <li>
+              <span class="routeway__time">21:30 抵达</span>
+              <p>正常路况 <b>21:30 前可抵石家庄</b>。如遇暴雨、团雾或严重拥堵，建议就近下高速休整一晚，<b>切勿疲劳驾驶</b>。出发前查实时高速路况。</p>
+            </li>
+          </ol>
+          <footer class="routeway__foot">
+            <span>单程</span><b>约 380 km</b><i>4 小时（含休息）</i>
+          </footer>
+        </article>
+      </div>
+
+      <p class="routeway__note"><b>全程不限行：</b>天津尾号限行仅限外环线以内，<b>滨海新区全域不限行</b>；8.15–16 为周末，市区同样不限行，前往天津之眼毫无顾虑。出发前查实时高速路况与天气，注意暑期午后暴雨预警。</p>
     </div>
   </section>
 
@@ -120,7 +197,7 @@
   <section class="section" id="overview">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">01</span>
+        <span class="sec-no">02</span>
         <div>
           <h2 class="sec-title">出发前，先看清这几件事</h2>
           <p class="sec-desc">容易忽略的限制与准备，先摊在桌面上。</p>
@@ -174,7 +251,7 @@
   <section class="section section--alt" id="stays">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">02</span>
+        <span class="sec-no">03</span>
         <div>
           <h2 class="sec-title">住哪儿：选定塘沽极地海洋公园店</h2>
           <p class="sec-desc">你定下的金标门店，步行即达海昌；滨海各景点车程均 20 分钟内。</p>
@@ -246,7 +323,7 @@
   <section class="section" id="spots">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">03</span>
+        <span class="sec-no">04</span>
         <div>
           <h2 class="sec-title">景点预约，逐条说清</h2>
           <p class="sec-desc">入口、放票时间、儿童政策、带娃门道——照着准备就不会在现场抓瞎。</p>
@@ -356,7 +433,7 @@
   <section class="section section--alt" id="itinerary">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">04</span>
+        <span class="sec-no">05</span>
         <div>
           <h2 class="sec-title">两套行程，按需取用</h2>
           <p class="sec-desc">方案一轻松稳定（推荐）；方案二能打卡天津之眼，但 Day1 夜里会辛苦些。</p>
@@ -425,7 +502,7 @@
   <section class="section" id="tips">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-no">05</span>
+        <span class="sec-no">06</span>
         <div>
           <h2 class="sec-title">自驾与带娃，通用门道</h2>
           <p class="sec-desc">不针对某个景点，但趟趟用得上。</p>
