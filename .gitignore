@@ -1,0 +1,14 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# WorkBuddy internal project data
+.workbuddy/
+
+# Environment / deps
+node_modules/
+.venv/
+__pycache__/
+
+# Local logs
+*.log
