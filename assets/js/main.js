@@ -16,6 +16,13 @@
         toggle.setAttribute('aria-expanded', 'false');
       });
     });
+
+    document.addEventListener('click', function (e) {
+      if (!nav.classList.contains('is-open')) return;
+      if (toggle.contains(e.target) || nav.contains(e.target)) return;
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
   }
 
   /* 导航高亮（滚动监听） */
